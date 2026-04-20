@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Orchestration UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <img src="aluminum.jpg" class="metal-photo-bg" alt="Metal Background">
+    <div class="bg-overlay"></div>
+
+    <header>
+        <nav class="glass-pill-nav">
+            <button class="nav-item active" onclick="navigate('agents', event)">ORCHESTRA</button>
+            <button class="nav-item" onclick="navigate('nodes', event)">NODES</button>
+            <button class="nav-item" onclick="navigate('logic', event)">LOGIC</button>
+            <button class="nav-item" onclick="navigate('identity', event)">IDENTITY</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <section id="agents" class="view active-view">
+            <div class="hero-text">
+                <span class="system-status">System: Operational</span>
+                <h1>ORCHESTRA.</h1>
+                <p class="hero-subtitle">Autonomous deployment layers on titanium infrastructure.</p>
+            </div>
+
+            <div class="widget-grid grid-2">
+                <div class="glass-card">
+                    <div class="status-dot"></div>
+                    <span class="label">Agent Alpha-01</span>
+                    <div class="metric">Processing</div>
+                    <div class="task-bar"><div class="fill" style="width: 50%"></div></div>
+                </div>
+                <div class="glass-card">
+                    <div class="status-dot idle"></div>
+                    <span class="label">Agent Beta-04</span>
+                    <div class="metric">Standby</div>
+                    <div class="task-bar"><div class="fill" style="width: 0%"></div></div>
+                </div>
+                <div class="glass-card box-wide">
+                    <span class="label">Global Throughput</span>
+                    <div class="metric big">1.4 GB/s</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nodes" class="view">
+            <h2 class="section-title">Infrastructure Nodes</h2>
+            <div class="widget-grid grid-2">
+                <div class="glass-card">
+                    <span class="label">Memory Pool</span>
+                    <div class="metric big">1.2<span class="unit">PB</span></div>
+                </div>
+                <div class="glass-card">
+                    <span class="label">Latency</span>
+                    <div class="metric big">0.04<span class="unit">ms</span></div>
+                </div>
+                <div class="glass-card box-wide log-area">
+                    <span class="label">Decision Logs</span>
+                    <div class="log-line">> Agent Alpha-01: Re-routing traffic to Node-7</div>
+                    <div class="log-line">> Agent Alpha-01: Consensus reached (99.2%)</div>
+                    <div class="log-line">> System: Auto-scaling initiated.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="logic" class="view">
+            <h2 class="section-title">Neural Logic Gate</h2>
+            <div class="glass-card logic-board box-wide">
+                <div class="logic-item">
+                    <label class="logic-label">Adaptive Learning Rate</label>
+                    <input type="checkbox" class="electric-switch" checked>
+                </div>
+                <div class="logic-item">
+                    <label class="logic-label">Autonomous Healing</label>
+                    <input type="checkbox" class="electric-switch" checked>
+                </div>
+                <div class="logic-item">
+                    <label class="logic-label">Cross-Node Consensus</label>
+                    <input type="checkbox" class="electric-switch">
+                </div>
+                <div class="logic-item">
+                    <label class="logic-label">Deep Inspection</label>
+                    <input type="checkbox" class="electric-switch" checked>
+                </div>
+            </div>
+        </section>
+
+        <section id="identity" class="view">
+            <div class="profile-card glass-card">
+                <div class="profile-header">
+                    <div class="avatar-container">
+                        <div class="avatar-border">
+                            <span class="avatar-text">AK</span>
+                        </div>
+                    </div>
+                    <h1 class="profile-name">A. KOSHELEVA</h1>
+                    <p class="profile-title">SYSTEM ARCHITECT</p>
+                </div>
+                <div class="info-bar inner-glass">
+                    <p class="info-text">Clearance: Level 5 (Root)</p>
+                    <p class="info-text">Focus: DevOps / AI Agents</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function navigate(viewId, event) {
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active-view'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(viewId).classList.add('active-view');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
