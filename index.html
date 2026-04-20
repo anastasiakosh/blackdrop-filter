@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal iOS Glass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ambient-light"></div>
+
+    <nav class="glass-nav">
+        <button class="nav-item active" onclick="navigate('landing')">Overview</button>
+        <button class="nav-item" onclick="navigate('dashboard')">Metrics</button>
+        <button class="nav-item" onclick="navigate('components')">Controls</button>
+        <button class="nav-item" onclick="navigate('profile')">System</button>
+    </nav>
+
+    <main class="container">
+        
+        <section id="landing" class="view active-view">
+            <div class="glass-card hero">
+                <h1>Clarity.</h1>
+                <p>Focus on what matters. Uncompromising minimalism driven by structural hierarchy.</p>
+                <button class="btn-primary">Deploy Environment</button>
+            </div>
+            <div class="widget-grid grid-2">
+                <div class="glass-card widget">
+                    <h3>Cluster Status</h3>
+                    <div class="metric">Healthy</div>
+                </div>
+                <div class="glass-card widget">
+                    <h3>Response Time</h3>
+                    <div class="metric">8ms</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="view">
+            <h2 class="section-title">Telemetry</h2>
+            <div class="widget-grid grid-3">
+                <div class="glass-card widget box-large">
+                    <h3>Resource Allocation</h3>
+                    <div class="chart-mockup">
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 70%"></div>
+                        <div class="bar" style="height: 50%"></div>
+                        <div class="bar" style="height: 90%"></div>
+                    </div>
+                </div>
+                <div class="glass-card widget box-small">
+                    <h3>Containers</h3>
+                    <div class="metric">42</div>
+                </div>
+                <div class="glass-card widget box-small">
+                    <h3>Bandwidth</h3>
+                    <div class="metric">1.2TB</div>
+                </div>
+                <div class="glass-card widget box-wide">
+                    <h3>System Events</h3>
+                    <ul class="clean-list">
+                        <li><span>Node auto-scaled</span> <span class="time">Just now</span></li>
+                        <li><span>SSL Certificate renewed</span> <span class="time">2h ago</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="components" class="view">
+            <h2 class="section-title">Parameters</h2>
+            <div class="widget-grid grid-2">
+                <div class="glass-card">
+                    <h3>Network Policies</h3>
+                    <div class="control-group">
+                        <label>Strict Routing</label>
+                        <input type="checkbox" class="ios-toggle" checked>
+                    </div>
+                    <div class="control-group">
+                        <label>Traffic Mirroring</label>
+                        <input type="checkbox" class="ios-toggle">
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h3>Storage</h3>
+                    <div class="progress-container">
+                        <div class="progress-labels">
+                            <span>NVMe Pool</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="progress-bar"><div class="fill" style="width: 78%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="view">
+            <div class="glass-card profile-card">
+                <div class="avatar-minimal">root</div>
+                <h2>Superuser</h2>
+                <p class="role">Infrastructure Architect</p>
+            </div>
+            <div class="glass-card list-card">
+                <h3>Access Control</h3>
+                <ul class="clean-list">
+                    <li><span>SSH Keys</span> <span class="action">Manage</span></li>
+                    <li><span>API Tokens</span> <span class="action">Revoke</span></li>
+                    <li><span>Audit Logs</span> <span class="action">View</span></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function navigate(viewId) {
+            document.querySelectorAll('.view').forEach(el => el.classList.remove('active-view'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(viewId).classList.add('active-view');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
